@@ -383,7 +383,7 @@ class Blosc2(FilterBase):
     filter_id = BLOSC2_ID
     filter_name = "blosc2"
 
-    _CNameType = Literal["blosclz", "lz4", "lz4hc", "zlib", "zstd"]
+    _CNameType = Literal["blosclz", "lz4", "lz4hc", "zlib", "zstd", "j2k", "htj2k"]
 
     __COMPRESSIONS: dict[_CNameType, int] = {
         "blosclz": 0,
@@ -391,6 +391,8 @@ class Blosc2(FilterBase):
         "lz4hc": 2,
         "zlib": 4,
         "zstd": 5,
+        "j2k": 39,
+        "htj2k": 40,
     }
 
     def __init__(
